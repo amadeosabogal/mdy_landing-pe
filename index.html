@@ -1,6 +1,6 @@
 <?php /* Template Name: MDY Contact Center Oscura */ ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 
 <head>
     <meta charset="UTF-8">
@@ -61,14 +61,14 @@
         h1, h2, h3 { font-stretch: 114%; line-height: 1.05; letter-spacing: -.028em; font-weight: 650; text-wrap: balance; }
         h1 { font-size: clamp(2.3rem, 4.7vw, 3.9rem); }
         h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
-        h3 { font-size: 1.35rem; letter-spacing: -.015em; }
+        h3 { font-size: 1.35rem; font-stretch: 106%; letter-spacing: -.015em; }
         .hl { color: var(--mint); }
         .eyebrow { color: var(--mint); font-size: .92rem; font-weight: 500; margin-bottom: 16px; }
         .lead { color: var(--muted); font-size: 1.08rem; max-width: 56ch; }
         section { padding-block: clamp(72px, 10vw, 130px); }
 
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: var(--green); color: #fff; font-weight: 600; font-size: .95rem; padding: 15px 28px; border-radius: 99px; transition: background .25s, transform .25s, box-shadow .25s; }
-        .btn:hover { background: var(--green-2); transform: translateY(-2px); box-shadow: 0 14px 34px -12px rgba(45, 150, 81, .8); }
+        .btn:hover { background: var(--green-2); }
         .btn i { font-size: .8rem; transition: transform .25s; }
         .btn:hover i { transform: translateX(4px); }
         .btn-sm { padding: 11px 20px; font-size: .86rem; }
@@ -190,8 +190,9 @@
         /* ---------- ¿Por qué elegir MDY? ---------- */
         .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 48px; }
         .tile { grid-column: span 2; position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; min-height: 230px; transition: border-color .3s, transform .3s; }
-        .tile:hover { border-color: rgba(124, 200, 150, .45); transform: translateY(-4px); }
-        .tile::after { content: ""; position: absolute; width: 320px; height: 320px; right: -160px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(45, 150, 81, .3), transparent 70%); }
+        .tile:hover { border-color: rgba(124, 200, 150, .45); }
+        .tile:hover::after { opacity: 1; }
+        .tile::after { opacity: 0; transition: opacity .4s; content: ""; position: absolute; width: 320px; height: 320px; right: -160px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(45, 150, 81, .3), transparent 70%); }
         .tile.wide { grid-column: span 4; }
         .tile.full { grid-column: span 6; min-height: 0; }
         .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 13px; background: var(--card-2); color: var(--mint); font-size: 1.1rem; margin-bottom: 30px; }
@@ -228,11 +229,20 @@
         .tech-tab[aria-selected="true"] span { display: block; }
 
         /* ---------- Certificaciones ---------- */
-        .certs { padding-block: 0; text-align: center; }
-        .certs h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-        .certs ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
-        .certs li { background: #f6faf8; border-radius: 14px; width: 160px; height: 88px; padding: 16px 22px; display: grid; place-items: center; }
-        .certs li img { max-width: 100%; max-height: 56px; object-fit: contain; }
+        .certs { padding-block: 0; border-block: 1px solid var(--line); }
+        .certs .wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-block: 28px; }
+        .certs-label { text-align: center; line-height: 1.35; }
+        .certs-label strong { display: block; font-size: .95rem; font-weight: 600; }
+        .certs-label span { font-size: .84rem; color: var(--muted); }
+        .certs ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .certs li { background: #f6faf8; border-radius: 10px; width: 108px; height: 54px; padding: 9px 14px; display: grid; place-items: center; }
+        .certs li img { max-width: 100%; max-height: 34px; object-fit: contain; }
+        @media (max-width: 600px) { .certs li { width: 94px; height: 48px; padding: 8px 10px; } }
+        @media (min-width: 980px) {
+            .certs .wrap { flex-direction: row; justify-content: space-between; gap: 48px; }
+            .certs-label { text-align: left; flex-shrink: 0; }
+            .certs ul { flex-wrap: nowrap; justify-content: flex-end; }
+        }
 
         /* ---------- Presencia ---------- */
         .presence-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
@@ -255,7 +265,9 @@
         .data a:hover { color: var(--mint); }
         .data .phones a { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
         .data .phones img { width: 20px; }
-        .sedes { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; list-style: none; }
+        .sedes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+        .sedes strong { display: block; font-size: .86rem; font-weight: 600; margin-bottom: 4px; }
+        .sedes ul { list-style: none; }
         .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 3vw, 36px); scroll-margin-top: 96px; transition: box-shadow .3s; }
         .form-card.flash { box-shadow: 0 0 0 3px var(--mint); }
         .form-card h3 { margin-bottom: 8px; }
@@ -277,6 +289,7 @@
 
         /* ---------- Botón flotante y panel inferior ---------- */
         .float { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font-size: 1.25rem; box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .6); transition: opacity .3s, transform .3s; }
+        @media (min-width: 768px) { .float { display: none; } }
         .float.away { opacity: 0; transform: translateY(20px); pointer-events: none; }
         .backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 8, 5, .7); opacity: 0; pointer-events: none; transition: opacity .3s; }
         .backdrop.open { opacity: 1; pointer-events: auto; }
@@ -288,7 +301,7 @@
         .drawer-body > p { font-size: .9rem; color: var(--muted); padding: 0 8px 12px; }
         body.locked { overflow: hidden; }
 
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
         .reveal.in { opacity: 1; transform: none; }
 
         /* ---------- Tabletas ---------- */
@@ -341,6 +354,37 @@
             .statement .w { opacity: 1; }
         }
     </style>
+<!-- Al recargar, volver siempre al inicio -->
+<script>
+    (function () {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'reload') {
+            if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+            var top = function () { window.scrollTo(0, 0); };
+            top();
+            window.addEventListener('load', top);
+            window.addEventListener('pageshow', top);
+        }
+    })();
+</script>
+<!-- Efecto de escritura -->
+<script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('tw');
+        // Si el script no llega a cargar, el texto se muestra igual.
+        setTimeout(function () { if (!window.__tw) document.documentElement.classList.remove('tw'); }, 4000);
+    }
+</script>
+<style>
+    html.tw main h1 { opacity: 0; }
+    html.tw main h1 ~ * { opacity: 0; transform: translateY(10px); }
+    .tw-w { white-space: nowrap; }
+    .tw-c { position: relative; opacity: 0; }
+    .tw-c.on { opacity: 1; }
+    .tw-last::after { content: ""; position: absolute; left: 100%; top: .14em; width: .06em; min-width: 2px; height: .82em; margin-left: 2px; background: currentColor; animation: tw-blink 1s steps(1) infinite; }
+    @keyframes tw-blink { 50% { opacity: 0; } }
+</style>
 </head>
 
 <body>
@@ -361,6 +405,7 @@
                 <a href="#tecnologia">Tecnología</a>
                 <a href="#certificaciones">Certificaciones</a>
                 <a href="#presencia">Presencia</a>
+                <a href="#contacto">Contacto</a>
                 <button type="button" class="btn btn-sm cta">Solicitar asesoría <i class="fa-solid fa-arrow-right"></i></button>
                 <button type="button" class="burger" id="burger" aria-label="Abrir el menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
             </nav>
@@ -416,6 +461,14 @@
             </div>
         </div>
 
+        <!-- Certificaciones -->
+        <section class="certs" id="certificaciones" aria-label="Certificaciones">
+            <div class="wrap">
+                <p class="certs-label"><strong>Nuestras certificaciones</strong><span>Calidad, seguridad y excelencia operativa</span></p>
+                <ul id="cert-list"></ul>
+            </div>
+        </section>
+
         <!-- Propuesta de valor -->
         <section class="statement">
             <div class="wrap">
@@ -443,7 +496,7 @@
             <div class="wrap">
                 <div class="story-head" data-reveal>
                     <p class="eyebrow" style="margin:0">Cómo trabajamos</p>
-                    <h2>De la planificación <span class="hl">a los resultados.</span></h2>
+                    <h2>De la planificación a los resultados.</h2>
                     <p class="lead">Integramos talento especializado, procesos efectivos y tecnología para gestionar operaciones alineadas con los objetivos de tu negocio.</p>
                 </div>
 
@@ -538,7 +591,7 @@
                         <p class="caption">Vista ilustrativa.</p>
                     </div>
                 </div>
-                <button type="button" class="btn cta story-cta">Solicitar asesoría <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" class="btn cta story-cta">Planificar mi operación <i class="fa-solid fa-arrow-right"></i></button>
             </div>
         </section>
 
@@ -547,7 +600,7 @@
             <div class="wrap">
                 <div data-reveal>
                     <p class="eyebrow">Nuestra propuesta de valor</p>
-                    <h2>¿Por qué elegir <span class="hl">MDY?</span></h2>
+                    <h2>¿Por qué elegir MDY?</h2>
                 </div>
                 <div class="bento">
                     <article class="tile wide" data-reveal>
@@ -587,10 +640,10 @@
         <section class="band">
             <div class="wrap" data-reveal>
                 <div>
-                    <h2>Menos costos, <span class="hl">más resultados.</span></h2>
+                    <h2>Menos costos, más resultados.</h2>
                     <p class="lead">Cuéntanos qué necesita tu empresa y nuestro equipo comercial se pondrá en contacto contigo.</p>
                 </div>
-                <button type="button" class="btn cta">Solicitar asesoría <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" class="btn cta">Hablar con un asesor <i class="fa-solid fa-arrow-right"></i></button>
             </div>
         </section>
 
@@ -599,7 +652,7 @@
             <div class="wrap">
                 <div data-reveal>
                     <p class="eyebrow">Nuestros servicios</p>
-                    <h2>Soluciones especializadas para <span class="hl">cada etapa de tu operación</span></h2>
+                    <h2>Soluciones especializadas para cada etapa de tu operación</h2>
                 </div>
                 <div class="stack">
                     <article class="service" id="srv-atencion" style="--i:0">
@@ -646,7 +699,7 @@
         <section id="tecnologia">
             <div class="wrap">
                 <div data-reveal>
-                    <h2>Tecnología <span class="hl">e innovación</span></h2>
+                    <h2>Tecnología e innovación</h2>
                     <p class="lead" style="margin-top:18px">Potenciamos nuestras operaciones de Contact Center y BPO con tecnología propia operada por Wimprove.</p>
                 </div>
                 <div class="tech-grid" data-reveal>
@@ -660,21 +713,12 @@
             </div>
         </section>
 
-        <!-- 06 Certificaciones -->
-        <section class="certs" id="certificaciones">
-            <div class="wrap" data-reveal>
-                <p class="eyebrow">Calidad, seguridad y excelencia operativa</p>
-                <h2>Nuestras certificaciones</h2>
-                <ul id="cert-list"></ul>
-            </div>
-        </section>
-
         <!-- 07 Presencia -->
         <section class="presence" id="presencia">
             <div class="wrap">
                 <div data-reveal>
                     <p class="eyebrow">Nuestra trayectoria</p>
-                    <h2>Presencia y <span class="hl">capacidad operativa.</span></h2>
+                    <h2>Presencia y capacidad operativa.</h2>
                     <p class="lead" style="margin-top:18px">Contamos con infraestructura y experiencia internacional para gestionar operaciones de Contact Center y BPO en diferentes industrias.</p>
                 </div>
                 <div class="presence-grid" data-reveal>
@@ -689,7 +733,7 @@
                         <p><b>Capacidad de implementación y escalabilidad</b>de operaciones.</p>
                     </article>
                 </div>
-                <button type="button" class="btn cta">Solicitar asesoría <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" class="btn cta">Dimensionar mi operación <i class="fa-solid fa-arrow-right"></i></button>
             </div>
         </section>
 
@@ -703,24 +747,23 @@
                     <div class="data">
                         <div class="phones">
                             <h4>Teléfonos</h4>
-                            <a href="tel:+5491137759625"><img src="https://flagcdn.com/w40/ar.png" alt="Argentina" loading="lazy">+54 9 11 3775 9625</a>
                             <a href="tel:+51956268603"><img src="https://flagcdn.com/w40/pe.png" alt="Perú" loading="lazy">+51 956 268 603</a>
+                            <a href="tel:+5491137759625"><img src="https://flagcdn.com/w40/ar.png" alt="Argentina" loading="lazy">+54 9 11 3775 9625</a>
                         </div>
                         <div>
                             <h4>Correo</h4>
                             <a href="mailto:alejandrina.solari@mdybpo.com">alejandrina.solari@mdybpo.com</a>
                         </div>
                         <div>
-                            <h4>Corporativo</h4>
-                            <p>Av. Ruiz Cortines 390 Monterrey N.L. México. 64460</p>
+                            <h4>Sedes</h4>
+                            <div class="sedes">
+                                <div><strong>Perú</strong><ul><li>Lince</li><li>Colonial</li><li>Magdalena</li></ul></div>
+                                <div><strong>México</strong><ul><li>CDMX</li><li>Monterrey, Nuevo León</li><li>Mérida, Yucatán</li></ul></div>
+                            </div>
                         </div>
                         <div>
-                            <h4>Sedes</h4>
-                            <ul class="sedes">
-                                <li>CDMX</li><li>Lince – Perú</li>
-                                <li>Monterrey, Nuevo León</li><li>Colonial – Perú</li>
-                                <li>Mérida, Yucatán</li><li>Magdalena – Perú</li>
-                            </ul>
+                            <h4>Corporativo</h4>
+                            <p>Av. Ruiz Cortines 390 Monterrey N.L. México. 64460</p>
                         </div>
                     </div>
                 </div>
@@ -1295,6 +1338,101 @@
             draw();
         })();
     </script>
+<script>
+    /* Efecto de escritura: portada al cargar y títulos al llegar a ellos */
+    (() => {
+        if (!document.documentElement.classList.contains('tw')) return;
+        window.__tw = true;
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        // Cada letra queda en su sitio y se revela, así el texto no salta de línea mientras se escribe.
+        const prepare = (el) => {
+            const label = el.textContent.replace(/\s+/g, ' ').trim();
+            const chars = [];
+            const wrapper = document.createElement('span');
+            wrapper.setAttribute('aria-hidden', 'true');
+            wrapper.append(...el.childNodes);
+            const walk = (node) => [...node.childNodes].forEach(child => {
+                if (child.nodeType === 1) return walk(child);
+                if (child.nodeType !== 3) return;
+                const fragment = document.createDocumentFragment();
+                child.textContent.split(/(\s+)/).forEach(part => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) return fragment.append(' ');
+                    const word = document.createElement('span');
+                    word.className = 'tw-w';
+                    [...part].forEach(letter => {
+                        const c = document.createElement('span');
+                        c.className = 'tw-c';
+                        c.textContent = letter;
+                        chars.push(c);
+                        word.append(c);
+                    });
+                    fragment.append(word);
+                });
+                child.replaceWith(fragment);
+            });
+            walk(wrapper);
+            el.append(wrapper);
+            el.setAttribute('aria-label', label);
+            return chars;
+        };
+
+        const type = (chars, base) => new Promise(resolve => {
+            let i = 0;
+            const step = () => {
+                if (i === chars.length) return resolve();
+                if (i) chars[i - 1].classList.remove('tw-last');
+                const c = chars[i++];
+                c.classList.add('on', 'tw-last');
+                const pause = /[,.;:]/.test(c.textContent) ? 220 : 0;
+                setTimeout(step, base * (0.55 + Math.random() * 0.9) + pause);
+            };
+            step();
+        });
+        const endCaret = (chars, ms) => setTimeout(() => chars[chars.length - 1].classList.remove('tw-last'), ms);
+
+        /* Portada: título, luego la frase, y el resto aparece suave */
+        const h1 = document.querySelector('main h1');
+        const sub = h1.nextElementSibling;
+        const rest = [];
+        for (let el = sub.nextElementSibling; el; el = el.nextElementSibling) rest.push(el);
+        const h1Chars = prepare(h1);
+        const subChars = prepare(sub);
+        h1.style.opacity = '1';
+        sub.style.opacity = '1';
+        sub.style.transform = 'none';
+
+        (async () => {
+            if (document.fonts) await document.fonts.ready;
+            await sleep(450);
+            await type(h1Chars, 38);
+            h1Chars[h1Chars.length - 1].classList.remove('tw-last');
+            await sleep(180);
+            await type(subChars, 32);
+            rest.forEach((el, i) => {
+                el.style.transition = `opacity .8s ease ${i * 0.14}s, transform .8s ease ${i * 0.14}s`;
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+            });
+            endCaret(subChars, 2200);
+        })();
+
+        /* Títulos de sección: se escriben una vez, al llegar a ellos */
+        const skip = '#hero-form, #cifras, #stats-section, [role="dialog"], .form-card, .drawer';
+        const headings = new Map();
+        document.querySelectorAll('main h2').forEach(h2 => {
+            if (!h2.closest(skip)) headings.set(h2, prepare(h2));
+        });
+        const watcher = new IntersectionObserver((entries) => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            watcher.unobserve(entry.target);
+            const chars = headings.get(entry.target);
+            type(chars, Math.min(32, Math.max(14, 1400 / chars.length))).then(() => endCaret(chars, 1400));
+        }), { threshold: 0.6 });
+        headings.forEach((_, h2) => watcher.observe(h2));
+    })();
+</script>
 </body>
 
 </html>
